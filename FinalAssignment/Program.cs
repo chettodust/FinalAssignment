@@ -14,6 +14,10 @@ public class Program
         {
             Console.Clear();
 
+            Map map = new Map();
+            map.LoadFromFile("MapLevel1.txt");
+            // to sie nie ładuje xddddddd  trzeba naprawić
+
             Console.SetCursorPosition(x, y);
             Console.Write("@");
 
