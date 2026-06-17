@@ -10,45 +10,27 @@ public class Program
         int x = 10;
         int y = 10;
 
+        Map map = new Map();
+        map.LoadFromFile("MapLevel1.txt");
+
         while (true)
         {
             Console.Clear();
 
-            Map map = new Map();
-            map.LoadFromFile("MapLevel1.txt");
-            map.Draw();
-
-            Console.ReadKey();
-            // to sie nie ładuje xddddddd  trzeba naprawić
-
-            Console.SetCursorPosition(x, y);
-            Console.Write("@");
+            map.Draw(x, y); 
 
             ConsoleKeyInfo key = Console.ReadKey(true);
 
             switch (key.Key)
             {
-                case ConsoleKey.W:
-                    y--;
-                    break;
-
-                case ConsoleKey.S:
-                    y++;
-                    break;
-
-                case ConsoleKey.A:
-                    x--;
-                    break;
-
-                case ConsoleKey.D:
-                    x++;
-                    break;
+                case ConsoleKey.W: y--; break;
+                case ConsoleKey.S: y++; break;
+                case ConsoleKey.A: x--; break;
+                case ConsoleKey.D: x++; break;
             }
 
-            // Zabezpieczenie przed wyjściem poza ekran
             x = Math.Max(0, Math.Min(x, Console.WindowWidth - 1));
             y = Math.Max(0, Math.Min(y, Console.WindowHeight - 1));
         }
     }
 }
-

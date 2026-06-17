@@ -9,11 +9,22 @@ public class Map
         Lines = File.ReadAllLines(path);
     }
 
-    public void Draw()
+    public void Draw(int playerX, int playerY)
     {
-        foreach (string line in Lines)
+        for (int y = 0; y < Lines.Length; y++)
         {
-            Console.WriteLine(line);
+            for (int x = 0; x < Lines[y].Length; x++)
+            {
+                if (x == playerX && y == playerY)
+                {
+                    Console.Write("@");
+                }
+                else
+                {
+                    Console.Write(Lines[y][x]);
+                }
+            }
+            Console.WriteLine();
         }
     }
 }
