@@ -2,8 +2,18 @@
 
 public class Map
 {
-   public void LoadFromFile(string path)
-   {
-      Map map = new Map();
-   }
+    public string[] Lines;
+
+    public void LoadFromFile(string path)
+    {
+        Lines = File.ReadAllLines(path);
+    }
+
+    public void Draw()
+    {
+        foreach (string line in Lines)
+        {
+            Console.WriteLine(line);
+        }
+    }
 }

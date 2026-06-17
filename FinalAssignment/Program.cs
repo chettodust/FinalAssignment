@@ -16,6 +16,9 @@ public class Program
 
             Map map = new Map();
             map.LoadFromFile("MapLevel1.txt");
+            map.Draw();
+
+            Console.ReadKey();
             // to sie nie ładuje xddddddd  trzeba naprawić
 
             Console.SetCursorPosition(x, y);
