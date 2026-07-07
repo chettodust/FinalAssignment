@@ -15,8 +15,8 @@ public class Program
         int x = 10;
         int y = 10;
 
-        // Map map = new Map();
-        // map.LoadFromFile("MapLevel1.txt");
+        Map map = new Map();
+        map.LoadFromFile("MapLevel1.txt");
 
         while (true)
         {

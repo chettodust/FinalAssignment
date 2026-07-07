@@ -3,17 +3,27 @@
 public abstract class GameObject
 {
     protected Vector2 _position = new Vector2(0, 0);
-    protected char _avatar = '☺';
+    protected char _avatar = '@';
 
+    public char GetAvatar()
+    {
+        return _avatar;
+    }
     public GameObject(char avatar, Vector2 position)
     {
-        _position = position;
         _avatar = avatar;
+        _position = position;
     }
 
     public void Display()
     {
         Console.SetCursorPosition(_position.X, _position.Y);
+        Console.Write(_avatar);
+    }
+
+    public void Display(Vector2 position)
+    {
+        Console.SetCursorPosition(position.X, position.Y);
         Console.Write(_avatar);
     }
 }

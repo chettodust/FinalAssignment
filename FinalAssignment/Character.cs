@@ -1,18 +1,18 @@
 ﻿namespace FinalAssignment;
 
-public abstract class Character
+public abstract class Character : GameObject
 {
-    // private List<Item> _inventory;
-    //
-    // public Character(char avatar, Vector2 startingPosition) : base(avatar, startingPosition)
-    // {
-    //     _inventory = [];
-    //     Cell cell = map.GetCell(_position.X, _position.Y);
-    //     cell.Occupant = this;
-    // }
-    //
-    // public bool Move(Vector2 direction)
-    // {
-    //     return Move(direction.X, direction.Y);
-    // }
+    protected Inventory _inventory;
+    
+    public Character(char avatar, Vector2 startingPosition) : base(avatar, startingPosition)
+    {
+        _inventory = new Inventory;
+        Cell cell = map.GetCell(_position.X, _position.Y);
+        cell.Occupant = this;
+    }
+    
+    public bool Move(Vector2 direction, Map map)
+    {
+        return Move(direction.X, direction.Y);
+    }
 }
