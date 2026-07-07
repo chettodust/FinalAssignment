@@ -41,6 +41,12 @@ public class Cell
     {
         Occupant = character;
     }
+    public Item TakeItem()
+    {
+        Item temp = Item;
+        Item = null;
+        return temp;
+    }
 
     public void Leave()
     {

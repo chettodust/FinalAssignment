@@ -11,10 +11,7 @@ public abstract class Character : GameObject
         cell.Occupant = this;
     }
 
-    public bool Move(int diffX, int diffY, Map map)
-    {
-        return Move(direction.X, direction.Y, map);
-    }
+   
     
     public bool Move(int diffX, int diffY, Map map)
     {
