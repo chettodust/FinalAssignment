@@ -21,7 +21,7 @@ public class Inventory
     public void Hide()
     {
         int x = 30;
-        for (int y = 0;  _items.Count + 1; y++)
+        for (int y = 0; y < _items.Count + 1; y++)
         {
             Console.SetCursorPosition(x,y);
             Console.WriteLine("                        ");

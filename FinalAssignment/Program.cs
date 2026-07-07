@@ -11,31 +11,30 @@ public class Program
         directions[ConsoleKey.D] = new Vector2(1, 0);
         directions[ConsoleKey.W] = new Vector2(0, -1);
         directions[ConsoleKey.S] = new Vector2(0, 1);
-
-        int x = 10;
-        int y = 10;
-
+        
         Map map = new Map();
         map.LoadFromFile("MapLevel1.txt");
+        
+        Item item = new Item('*', new Vector2(5, 5), map);
+        Item item2 = new Item('&', new Vector2(0, 5), map);
+        
+        bool isPlaying = true;
+        Vector2 startingPosition = new Vector2(2, 4);
+        Character hero = new Player('@', startingPosition, map, directions);
+        startingPosition.X = 1;
+        startingPosition.Y = 1;
+        Character anotherHero = new Npc('☻', startingPosition, map);
+        List <Character> characters = [hero, anotherHero];
 
-        while (true)
+        map.Display();
+
+        while (isPlaying)
         {
-            Console.Clear();
-
-            //map.Draw(x, y); 
-            
-            // ConsoleKeyInfo key = Console.ReadKey(true);
-            //
-            // switch (key.Key)    
-            // {
-            //     case ConsoleKey.W: y--; break;
-            //     case ConsoleKey.S: y++; break;
-            //     case ConsoleKey.A: x--; break;
-            //     case ConsoleKey.D: x++; break;
-            // }
-
-            x = Math.Max(0, Math.Min(x, Console.WindowWidth - 1));
-            y = Math.Max(0, Math.Min(y, Console.WindowHeight - 1));
+            foreach (Character character in characters)
+            {
+                isPlaying = character.TakeTurn(map);
+            }
         }
+        
     }
 }
