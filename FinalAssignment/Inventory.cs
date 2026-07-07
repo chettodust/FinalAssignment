@@ -21,7 +21,7 @@ public class Inventory
     public void Hide()
     {
         int x = 30;
-        for (int y = 0; < _items.Count + 1; y++)
+        for (int y = 0;  _items.Count + 1; y++)
         {
             Console.SetCursorPosition(x,y);
             Console.WriteLine("                        ");
@@ -30,7 +30,7 @@ public class Inventory
 
     public bool Has(char itemAvatar)
     {
-        return _items.Any(Item => item.GetAvatar() == itemAvatar);
+        return _items.Any(Item => Item.GetAvatar() == itemAvatar);
     }
     
     public void RemoveItemByAvatar(char c)
