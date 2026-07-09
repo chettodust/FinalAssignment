@@ -21,7 +21,7 @@ public class Program
         bool isPlaying = true;
         Vector2 startingPosition = new Vector2(2, 4);
         Character hero = new Player('@', startingPosition, map, directions);
-        startingPosition.X = 1;
+        startingPosition.X = 3;
         startingPosition.Y = 1;
         Character anotherHero = new Npc('☻', startingPosition, map);
         List <Character> characters = [hero, anotherHero];
@@ -35,6 +35,16 @@ public class Program
                 isPlaying = character.TakeTurn(map);
             }
         }
-        
-    }
+
+            // ConsoleKeyInfo keyInfo;
+            // keyInfo = Console.ReadKey();
+            //
+            // Console.ReadKey();
+            // if (keyInfo.Key == ConsoleKey.P)
+            // {
+            //     Console.Clear();
+            //     Console.WriteLine("gg, bye bye");
+            // }
+            // to nie dziala i nigdy nie bedzie dzialac. [*] rip
+        }
 }

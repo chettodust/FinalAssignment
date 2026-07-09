@@ -6,6 +6,9 @@ public class Map
 
     public void LoadFromFile(string path)
     {
+        //path = Path.GetFullPath(path);
+        //Console.WriteLine(path);
+        
         string[] lines = File.ReadAllLines(path);
         _cells = new Cell[lines.Length][];
         for (var rowIndex = 0; rowIndex < lines.Length; rowIndex++)
