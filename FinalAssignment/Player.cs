@@ -16,6 +16,13 @@ public class Player : Character
         bool isPlaying = true;
         var input = Console.ReadKey(true);
 
+        //Rozmowa z jutkiewiczem
+        if (input.Key == ConsoleKey.E)
+        {
+            TryTalk(map);
+            return true;
+        }
+
         Console.SetCursorPosition(_position.X, _position.Y);
         Cell previousCell = map.GetCell(_position.X, _position.Y);
 
@@ -23,7 +30,6 @@ public class Player : Character
         {
             Vector2 direction = _inputMap[input.Key];
 
-            // Pass X and Y separately
             bool moved = Move(direction.X, direction.Y, map);
 
             if (moved)
@@ -59,5 +65,38 @@ public class Player : Character
         Display();
 
         return isPlaying;
+    }
+
+    private void TryTalk(Map map)
+    {
+        Vector2[] directions =
+        {
+            new Vector2(-1, 0), // left
+            new Vector2(1, 0),  // right
+            new Vector2(0, -1), // up
+            new Vector2(0, 1)   // down
+        };
+
+        foreach (Vector2 dir in directions)
+        {
+            int x = _position.X + dir.X;
+            int y = _position.Y + dir.Y;
+
+            if (x < 0 || y < 0 || y >= map.GetHeight() || x >= map.GetRowWidth(y))
+                continue;
+
+            Cell cell = map.GetCell(x, y);
+
+            if (cell.Occupant is Npc)
+            {
+                Console.SetCursorPosition(0, 0);
+                Console.Write("Nie lubię losowości          ");
+                return;
+            }
+        }
+
+        // To jest dialog jak nikogo nie ma obok ciebie
+        Console.SetCursorPosition(0, 0);
+        Console.Write("But nobody came...           ");
     }
 }
