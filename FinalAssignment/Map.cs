@@ -6,39 +6,36 @@ public class Map
 
     public void LoadFromFile(string path)
     {
-        //path = Path.GetFullPath(path);
-        //Console.WriteLine(path);
-        
         string[] lines = File.ReadAllLines(path);
         _cells = new Cell[lines.Length][];
-        for (var rowIndex = 0; rowIndex < lines.Length; rowIndex++)
-        {
-            var line = lines[rowIndex];
-            _cells[rowIndex] = new Cell[line.Length];
-            Cell[] row = _cells[rowIndex];
 
-            for (var columnIndex = 0; columnIndex < line.Length; columnIndex++)
+        for (int rowIndex = 0; rowIndex < lines.Length; rowIndex++)
+        {
+            string line = lines[rowIndex];
+            _cells[rowIndex] = new Cell[line.Length];
+
+            for (int columnIndex = 0; columnIndex < line.Length; columnIndex++)
             {
-                var character = line[columnIndex];
-                row[columnIndex] = new Cell();
-                row[columnIndex].Visuals = character;
+                _cells[rowIndex][columnIndex] = new Cell();
+                _cells[rowIndex][columnIndex].Visuals = line[columnIndex];
             }
         }
     }
 
     public void Display()
     {
-        Console.SetCursorPosition(0, 0);
-        foreach (var row in _cells)
+        Console.Clear();
+
+        for (int y = 0; y < _cells.Length; y++)
         {
-            foreach (var cell in row)
+            for (int x = 0; x < _cells[y].Length; x++)
             {
-                Console.Write(cell.Visuals);
+                Console.SetCursorPosition(x, y);
+                _cells[y][x].Display();
             }
-            Console.WriteLine();
         }
     }
-    
+
     public Cell GetCell(int x, int y)
     {
         return _cells[y][x];
@@ -48,9 +45,9 @@ public class Map
     {
         return _cells.Length;
     }
-    
+
     public int GetRowWidth(int row)
     {
         return _cells[row].Length;
-    }   
+    }
 }

@@ -95,7 +95,7 @@ public class Player : Character
             }
         }
 
-        // To jest dialog jak nikogo nie ma obok ciebie
+        // To jest dialog jak nickogo nie ma obok ciebie
         Console.SetCursorPosition(0, 0);
         Console.Write("But nobody came...           ");
     }

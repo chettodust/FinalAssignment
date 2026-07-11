@@ -15,11 +15,24 @@ public class Program
         Map map = new Map();
         map.LoadFromFile("MapLevel1.txt");
 
-        Item item = new Item('*', new Vector2(5, 5), map);
-        Item item2 = new Item('&', new Vector2(0, 5), map);
+        Item item = new Item('X', map);
 
         bool isPlaying = true;
-        Vector2 startingPosition = new Vector2(2, 4);
+        int x, y;
+        Cell cell;
+
+        do
+        {
+            y = Random.Shared.Next(map.GetHeight());
+            x = Random.Shared.Next(map.GetRowWidth(y));
+
+            cell = map.GetCell(x, y);
+
+        } while (cell.Visuals == '#' ||
+                 cell.Visuals == '|' ||
+                 cell.IsOccupied());
+
+        Vector2 startingPosition = new Vector2(x, y);
         Character hero = new Player('@', startingPosition, map, directions);
 
         startingPosition.X = 3;
