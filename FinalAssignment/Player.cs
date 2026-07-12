@@ -54,15 +54,12 @@ public class Player : Character
                     isPlaying = false;
                     break;
 
-                case ConsoleKey.I:
-                    _inventory.Display();
-                    Console.ReadKey(true);
-                    _inventory.Hide();
-                    break;
+               
             }
         }
 
         Display();
+        _inventory.Display();
 
         return isPlaying;
     }

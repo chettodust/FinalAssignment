@@ -4,6 +4,8 @@ public class Program
 {
     public static void Main()
     {
+        Console.SetWindowSize(80, 25);
+        Console.SetBufferSize(80, 25);
         // to jest nowy ruch teoretycznie powinien dzialac nie dotykaj tego bo wszystko sie juz totalnie wysypie
         Console.CursorVisible = false;
         Dictionary<ConsoleKey, Vector2> directions = new Dictionary<ConsoleKey, Vector2>();
@@ -44,6 +46,7 @@ public class Program
         List<Character> characters = [hero, anotherHero];
 
         map.Display();
+        
 
         while (isPlaying)
         {
@@ -52,6 +55,7 @@ public class Program
                 isPlaying = character.TakeTurn(map);
             }
         }
+        
 
         // ConsoleKeyInfo keyInfo;
         // keyInfo = Console.ReadKey();

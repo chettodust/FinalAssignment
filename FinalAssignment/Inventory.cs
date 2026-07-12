@@ -9,30 +9,31 @@ public class Inventory
         _items.Add(item);
     }
 
-  public void Display()
-{
-    int x = 30;
-    int y = 0;
-
-    Console.SetCursorPosition(x, y);
-    Console.Write("INVENTORY");
-
-    // Clear old inventory entries
-    for (int i = 1; i <= 10; i++)
+    public void Display()
     {
-        Console.SetCursorPosition(x, i);
-        Console.Write("          ");
-    }
+        int x = Math.Max(0, Console.BufferWidth - 50);
+        int y = 0;
 
-    y = 1;
+        // Draw the title
+        if (y < Console.BufferHeight)
+        {
+            Console.SetCursorPosition(x, y);
+            Console.Write("INVENTORY");
+        }
 
-    foreach (Item item in _items)
-    {
-        Console.SetCursorPosition(x, y);
-        Console.Write(item.GetAvatar());
+        // Draw the items
         y++;
+
+        foreach (Item item in _items)
+        {
+            if (y >= Console.BufferHeight)
+                break;
+
+            Console.SetCursorPosition(x, y);
+            Console.Write(item.GetAvatar());
+            y++;
+        }
     }
-}
 
     public void Hide()
     {

@@ -60,4 +60,10 @@ public abstract class Character : GameObject
     }
 
     public abstract bool TakeTurn(Map map);
+   
+    public Inventory GetInventory()
+    
+    {
+        return _inventory;
+    }
 }
