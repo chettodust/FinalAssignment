@@ -23,6 +23,13 @@ public class Player : Character
             return true;
         }
 
+        // //WYRZUC SMIECIA!!!!!!!
+        if (input.Key == ConsoleKey.X)
+        {
+            _inventory.ThrowOut();
+            return true;
+        }
+
         Console.SetCursorPosition(_position.X, _position.Y);
         Cell previousCell = map.GetCell(_position.X, _position.Y);
 
@@ -87,12 +94,13 @@ public class Player : Character
             if (cell.Occupant is Npc)
             {
                 Console.SetCursorPosition(0, 0);
-                Console.Write("Nie lubię losowości          ");
+                Console.Write("Nie lubię losowości.         ");
                 return;
             }
         }
-
+        
         // To jest dialog jak nickogo nie ma obok ciebie
+        //ha ha rozumiem . NICKogo . heh.
         Console.SetCursorPosition(0, 0);
         Console.Write("But nobody came...           ");
     }

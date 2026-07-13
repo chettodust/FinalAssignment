@@ -18,6 +18,8 @@ public class Program
         map.LoadFromFile("MapLevel1.txt");
 
         Item item = new Item('X', map);
+        Item newItem = new Item('x', map);
+        Item newitem2 = new Item('%', map);
 
         bool isPlaying = true;
         int x, y;
