@@ -13,15 +13,13 @@ public class Inventory
     {
         int x = Math.Max(0, Console.BufferWidth - 50);
         int y = 0;
-
-        // Draw the title
+        
         if (y < Console.BufferHeight)
         {
             Console.SetCursorPosition(x, y);
             Console.Write("INVENTORY");
         }
-
-        // Draw the items
+        
         y++;
 
         foreach (Item item in _items)

@@ -42,7 +42,7 @@ public class Program
         startingPosition.X = 3;
         startingPosition.Y = 1;
 
-        // Only this line changed
+        
         Character anotherHero = new Npc('0', map);
 
         List<Character> characters = [hero, anotherHero];
@@ -59,15 +59,6 @@ public class Program
         }
         
 
-        // ConsoleKeyInfo keyInfo;
-        // keyInfo = Console.ReadKey();
-        //
-        // Console.ReadKey();
-        // if (keyInfo.Key == ConsoleKey.P)
-        // {
-        //     Console.Clear();
-        //     Console.WriteLine("gg, bye bye");
-        // }
-        // to nie dziala i nigdy nie bedzie dzialac. [*] rip
+    
     }
 }
