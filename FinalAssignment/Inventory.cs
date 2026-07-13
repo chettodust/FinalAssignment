@@ -40,7 +40,7 @@ public class Inventory
         int x = 30;
         for (int y = 0; y < _items.Count + 1; y++)
         {
-            Console.SetCursorPosition(x,y);
+            Console.SetCursorPosition(x, y);
             Console.WriteLine("                        ");
         }
     }
@@ -49,7 +49,7 @@ public class Inventory
     {
         return _items.Any(Item => Item.GetAvatar() == itemAvatar);
     }
-    
+
     public void RemoveItemByAvatar(char c)
     {
         for (var index = 0; index < _items.Count; index++)
@@ -62,33 +62,6 @@ public class Inventory
             }
         }
     }
-
-    public void ThrowOut()
-    {
-        Console.SetCursorPosition(0, 9);
-        Console.Write("Choose item to discard. First item = 0, second = 1 etc.");
-        
-        if (int.TryParse(Console.ReadLine(), out int choice))
-        {
-            choice--;
-            
-            if (choice >= 0 && choice < _items.Count)
-            {
-                Item removedItem = _items[choice];
-                ;
-
-                _items.RemoveAt(choice);
-
-                Console.WriteLine("Your item has been discarded.");
-            }
-            else
-            {
-                Console.WriteLine("That item doesn't exist.");
-            }
-        }
-        else
-        {
-            Console.WriteLine("Enter a valid number.");
-        }
-    }
 }
+
+    

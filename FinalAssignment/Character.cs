@@ -37,12 +37,7 @@ public abstract class Character : GameObject
                 _position.X = targetX;
                     
                 cell.Occupy(this);
-                if (cell.HasItem())
-                {
-                    // Item item = cell.TakeItem();
-                    // AddItem(item);
-                    AddItem(cell.TakeItem());
-                }
+               
                 return true;
             }
         }

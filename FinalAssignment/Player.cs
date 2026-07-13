@@ -23,12 +23,7 @@ public class Player : Character
             return true;
         }
 
-        // //WYRZUC SMIECIA!!!!!!!
-        if (input.Key == ConsoleKey.X)
-        {
-            _inventory.ThrowOut();
-            return true;
-        }
+      
 
         Console.SetCursorPosition(_position.X, _position.Y);
         Cell previousCell = map.GetCell(_position.X, _position.Y);
@@ -38,7 +33,24 @@ public class Player : Character
             Vector2 direction = _inputMap[input.Key];
 
             bool moved = Move(direction.X, direction.Y, map);
+            if (moved)
+            {
+                Cell currentCell = map.GetCell(_position.X, _position.Y);
 
+                if (currentCell.HasItem())
+                {
+                    AddItem(currentCell.TakeItem());
+                }
+
+                previousCell.Leave();
+                previousCell.Display();
+
+                if (currentCell.Visuals == '>')
+                {
+                    map.LoadFromFile("MapLevel2.txt");
+                    map.Display();
+                }
+            }
             if (moved)
             {
                 previousCell.Leave();
@@ -94,7 +106,18 @@ public class Player : Character
             if (cell.Occupant is Npc)
             {
                 Console.SetCursorPosition(0, 0);
-                Console.Write("Nie lubię losowości.         ");
+
+                if (_inventory.Has('X') && _inventory.Has('%'))
+                {
+                    Console.Write("Wow ile kaucji!   Naciśnij dowolny przycisk aby zakończyć...");
+                    Console.ReadKey();
+                    Environment.Exit(0);
+                }
+                else
+                {
+                    Console.Write("Przynies mi wsztstkie przedmioty kaucyjne!");
+                }
+
                 return;
             }
         }
